@@ -8,7 +8,7 @@ ckpt_path = "miaomiaoRealskin_vPredV11.safetensors"
 output_path = "C:\\Users\\Tony\\Downloads\\"
 negative_prompt = "worst quality,bad quality,simple_background,low quality,jpeg artifacts,old,oldest,signature,shiny_skin,bad hands,bad feet,"
 hotwords = {
-    "airki": "1girl,white hair,blue eyes,cat ears",
+    "airki": "1girl,white_hair,blue_eyes,wolf_ears",
 }
 landscape = False
 # --- 配置区 ---
