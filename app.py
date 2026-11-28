@@ -44,6 +44,9 @@ with tqdm(total=11, desc="Importing dependencies") as pbar:
 
 # 简化diffusers日志
 logging.disable_progress_bar()
+logging.get_logger("diffusers.models.modeling_utils").addFilter(
+    lambda record: "should be kept in float32: []" not in record.getMessage()
+)
 transformers.utils.logging.set_verbosity_error()
 
 # TF32计算加速
@@ -73,7 +76,11 @@ pipe.scheduler = EulerDiscreteScheduler.from_config(
 )
 pipe.vae.enable_tiling()
 pipe.vae.to(torch.float32)
-pipe = pipe.to("xpu", memory_format=torch.channels_last)
+
+pipe.unet.to(memory_format=torch.channels_last)
+pipe.vae.to(memory_format=torch.channels_last)
+
+pipe = pipe.to("xpu")
 
 compel = CompelForSDXL(pipe=pipe)
 history = InMemoryHistory()
